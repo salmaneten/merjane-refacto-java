@@ -23,6 +23,11 @@ L'historique Git raconte la démarche, un commit par étape, toujours au vert :
 6. **Une Strategy par type de produit**, et suppression de `ProductService`.
 7. **Nettoyage** et règles d'architecture vérifiées par ArchUnit.
 
+### Deux sortes de tests
+
+- **Le filet de sécurité** (`OrderProcessingIntegrationTests`) est écrit en premier, sur le code d'origine, et sert de preuve de non-régression. Il n'est touché que deux fois : pour passer à une date fixe (sans modifier aucune assertion) et pour le passage volontaire à la 404 (commit `feat:`). Aucun commit `refactor:` ne le modifie.
+- **Les tests unitaires** (`ProductTest`, `*ProductHandlerTest`, `ArchitectureTest`) couvrent des classes créées pendant le refactoring. Ils arrivent dans le même commit que la classe qu'ils testent, et décrivent puis verrouillent la nouvelle conception.
+
 ### Architecture
 
 ```
