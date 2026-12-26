@@ -268,6 +268,18 @@ class OrderProcessingIntegrationTests {
         }
 
         @Test
+        void ignores_products_without_type() throws Exception {
+            Product gadget = productRepository.save(new Product(null, 15, 30, null, "Gadget", null, null, null));
+            Product cable = normal("USB Cable", 30, 15);
+
+            processOrderOf(gadget, cable);
+
+            assertThat(availableOf(gadget)).isEqualTo(30);
+            assertThat(availableOf(cable)).isEqualTo(29);
+            verifyNoInteractions(notificationService);
+        }
+
+        @Test
         void unknown_order_returns_not_found() throws Exception {
             mockMvc.perform(post("/orders/{orderId}/processOrder", 999_999L))
                     .andExpect(status().isNotFound())

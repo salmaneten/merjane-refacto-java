@@ -55,6 +55,7 @@ Ces comportements surprennent au regard du cahier des charges. Ils sont couverts
 ### Changement de comportement
 
 - **Commande inexistante** : l'API renvoie maintenant une **404** avec un message, au lieu d'une erreur 500 (`NoSuchElementException` non gérée).
+- **Produit sans type** (`type` à `null`) : avant, il provoquait une `NullPointerException`, donc une erreur 500, et les produits déjà traités restaient modifiés en base, faute de transaction. Il est maintenant ignoré, comme un type inconnu, avec un log WARN, et le reste de la commande est traité.
 
 ### Pistes suivantes
 
