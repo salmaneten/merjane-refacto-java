@@ -11,6 +11,8 @@
 
 ## Refactoring
 
+Analyse préalable (dette technique, code smells, comportements à préserver) et plan d'implémentation : [page Notion](https://app.notion.com/p/Test-technique-de-Th-odo-442197a557ee807f9aa7d62c89633f56).
+
 ### Démarche
 
 L'historique Git raconte la démarche, un commit par étape, toujours au vert :
