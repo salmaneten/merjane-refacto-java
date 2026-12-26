@@ -10,7 +10,6 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.HashSet;
-import java.util.NoSuchElementException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -25,7 +24,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -270,9 +268,10 @@ class OrderProcessingIntegrationTests {
         }
 
         @Test
-        void unknown_order_fails() {
-            assertThatThrownBy(() -> mockMvc.perform(post("/orders/{orderId}/processOrder", 999_999L)))
-                    .hasCauseInstanceOf(NoSuchElementException.class);
+        void unknown_order_returns_not_found() throws Exception {
+            mockMvc.perform(post("/orders/{orderId}/processOrder", 999_999L))
+                    .andExpect(status().isNotFound())
+                    .andExpect(jsonPath("$.message").value("Order 999999 not found"));
         }
     }
 

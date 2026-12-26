@@ -2,6 +2,7 @@ package com.nimbleways.springboilerplate.services;
 
 import com.nimbleways.springboilerplate.entities.Order;
 import com.nimbleways.springboilerplate.entities.Product;
+import com.nimbleways.springboilerplate.exceptions.OrderNotFoundException;
 import com.nimbleways.springboilerplate.repositories.OrderRepository;
 import com.nimbleways.springboilerplate.repositories.ProductRepository;
 import com.nimbleways.springboilerplate.services.implementations.ProductService;
@@ -25,7 +26,8 @@ public class OrderService {
     @Transactional
     public Long processOrder(Long orderId) {
         log.info("Processing order {}", orderId);
-        Order order = orderRepository.findById(orderId).get();
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
         for (Product p : order.getItems()) {
             if (p.getType().equals("NORMAL")) {
                 if (p.getAvailable() > 0) {
